@@ -12,7 +12,10 @@
   "jest": {
     "transform": {
       "^.+\\.[t|j]sx?$": "babel-jest"
-    }
+    },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(uuid)/)"
+    ]
   },
   "dependencies": {
     "@prisma/client": "^6.18.0",
