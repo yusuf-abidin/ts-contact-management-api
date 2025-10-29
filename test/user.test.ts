@@ -134,46 +134,79 @@ describe("PATCH /api/users/current", () => {
     expect(response.body.errors).toBeDefined();
   });
 
-    it("should reject update user if token is wrong", async () => {
+  it("should reject update user if token is wrong", async () => {
+    const response = await supertest(web)
+      .patch("/api/users/current")
+      .set("X-API-TOKEN", "salah")
+      .send({
+        name: "benar",
+        password: "benar",
+      });
+
+    logger.debug(response.body);
+    expect(response.status).toBe(401);
+    expect(response.body.errors).toBeDefined();
+  });
+
+  it("should be able to update user name", async () => {
+    const response = await supertest(web)
+      .patch("/api/users/current")
+      .set("X-API-TOKEN", "test")
+      .send({
+        name: "benar",
+      });
+
+    logger.debug(response.body);
+    expect(response.status).toBe(200);
+    expect(response.body.data.name).toBe("benar");
+  });
+
+  it("should be able to update user password", async () => {
+    const response = await supertest(web)
+      .patch("/api/users/current")
+      .set("X-API-TOKEN", "test")
+      .send({
+        password: "benar",
+      });
+
+    logger.debug(response.body);
+    expect(response.status).toBe(200);
+
+    const user = await UserTest.get();
+    expect(await bcrypt.compare("benar", user.password)).toBe(true);
+  });
+});
+
+describe("DELETE /api/users/current", () => {
+  beforeEach(async () => {
+    await UserTest.create();
+  });
+
+  afterEach(async () => {
+    await UserTest.delete();
+  });
+
+  it("should be able to logout", async () => {
+    const response = await supertest(web)
+      .delete("/api/users/current")
+      .set("X-API-TOKEN", "test");
+
+    logger.debug(response.body);
+    expect(response.status).toBe(200);
+    expect(response.body.data).toBe("OK");
+
+    const user = await UserTest.get();
+    expect(user.token).toBe(null)
+  });
+
+    it("should reject logout user if token is wrong", async () => {
         const response = await supertest(web)
-            .patch("/api/users/current")
-            .set("X-API-TOKEN", "salah")
-            .send({
-                name: "benar",
-                password: "benar",
-            });
+            .delete("/api/users/current")
+            .set("X-API-TOKEN", "salah");
 
         logger.debug(response.body);
         expect(response.status).toBe(401);
-        expect(response.body.errors).toBeDefined();
+        expect(response.body.errors).toBeDefined()
+
     });
-
-    it("should be able to update user name", async () => {
-        const response = await supertest(web)
-            .patch("/api/users/current")
-            .set("X-API-TOKEN", "test")
-            .send({
-                name: "benar",
-            });
-
-        logger.debug(response.body);
-        expect(response.status).toBe(200);
-        expect(response.body.data.name).toBe("benar");
-    });
-
-    it("should be able to update user password", async () => {
-        const response = await supertest(web)
-            .patch("/api/users/current")
-            .set("X-API-TOKEN", "test")
-            .send({
-                password: "benar",
-            });
-
-        logger.debug(response.body);
-        expect(response.status).toBe(200);
-
-        const user = await UserTest.get()
-        expect(await bcrypt.compare("benar", user.password)).toBe(true)
-    });
-
 });
