@@ -25,6 +25,6 @@ export type UpdateUserRequest = {
 export function toUserResponse(user: User) : UserResponse {
     return {
         name: user.name,
-        username: user.name
+        username: user.username
     }
 }
