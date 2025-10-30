@@ -1,9 +1,7 @@
 import { UserRequest } from "../type/user-request";
-import { NextFunction, Request, Response } from "express";
-import { CreateContactRequest } from "../model/contact-model";
+import { NextFunction, Response } from "express";
 import {
   CreateAddressRequest,
-  toAddressResponse,
 } from "../model/address-model";
 import { AddressService } from "../service/address-service";
 
