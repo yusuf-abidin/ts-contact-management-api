@@ -42,4 +42,17 @@ export class ContactController {
             next(e);
         }
     }
+
+    static async remove(req: UserRequest, res: Response, next: NextFunction) {
+        try {
+            const contactId = Number(req.params.contactId)
+            await ContactService.remove(req.user!, contactId);
+
+            res.status(200).json({
+                data: "OK"
+            });
+        } catch (e) {
+            next(e);
+        }
+    }
 }
