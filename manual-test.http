@@ -1,0 +1,134 @@
+### Register User
+POST http://localhost:3000/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "yusuf",
+  "password": "rahasia",
+  "name": "Yusuf"
+}
+
+### Login User
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "yusuf",
+  "password": "secret"
+}
+
+### Get User
+GET http://localhost:3000/api/users/current
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+### Logout User
+DELETE http://localhost:3000/api/users/current
+Accept: application/json
+X-API-TOKEN: 2a7fa99c-fcd3-4aee-aa8f-db475bd3d813
+
+### Update User
+PATCH http://localhost:3000/api/users/current
+Accept: application/json
+Content-Type: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+{
+  "name": "Yusuf Abidin"
+}
+
+### Update User Password
+PATCH http://localhost:3000/api/users/current
+Accept: application/json
+Content-Type: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+{
+  "password": "secret"
+}
+
+### Create Contact
+POST http://localhost:3000/api/contacts
+Accept: application/json
+Content-Type: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+{
+  "first_name": "Budi Abidin",
+  "last_name": "Nurrahman",
+  "email": "yusuf@example.com",
+  "phone": "08123456789"
+}
+
+### Update Contact
+PUT http://localhost:3000/api/contacts/153
+Accept: application/json
+Content-Type: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+{
+  "first_name": "Yusuf",
+  "last_name": "Nurrahman",
+  "email": "yusuf@example.com",
+  "phone": "08123456789"
+}
+
+### Get Contact
+GET http://localhost:3000/api/contacts/153
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+### Delete Contact
+DELETE http://localhost:3000/api/contacts/153
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+### Search Contact
+GET http://localhost:3000/api/contacts
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+### Add Address
+POST http://localhost:3000/api/contacts/156/addresses
+Accept: application/json
+Content-Type: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+{
+  "street": "Jalan C",
+  "city": "Jakarta",
+  "province": "DKI Jakarta",
+  "country": "Indonesia",
+  "postal_code": "23456"
+}
+
+### Get Address
+GET http://localhost:3000/api/contacts/156/addresses/70
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+### Update Address
+PUT http://localhost:3000/api/contacts/156/addresses/70
+Accept: application/json
+Content-Type: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+{
+  "street": "Jalan",
+  "city": "Bandung",
+  "province": "Jawa Barat",
+  "country": "Indonesia",
+  "postal_code": "23456"
+}
+
+### List Address
+GET http://localhost:3000/api/contacts/156/addresses
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
+
+### Delete Address
+DELETE http://localhost:3000/api/contacts/156/addresses/73
+Accept: application/json
+X-API-TOKEN: 92cfca9a-7734-447b-8dc3-1ce1cb50b873
